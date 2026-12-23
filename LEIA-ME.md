@@ -10,7 +10,8 @@ site-bigstudio/
 ├─ estudio.html          identidade, processo e competências
 ├─ contato.html          formulário de contato (abre o e-mail preenchido)
 ├─ barbearias.html       página comercial acessível contextualizada em Serviços
-├─ bigrotas.html         produto próprio, acessível em Projetos
+├─ real-ganja-men.html   jogo 18+, com portão de idade, acessível em Projetos e na home
+├─ bigrotas.html         fora da vitrine e dos buscadores; só abre pelo link direto
 ├─ aplicativos.html      projetos Meu Tatame e BigLock (Meu Financeiro oculto)
 ├─ tecnologias.html      detalhamento técnico vinculado ao Estúdio
 ├─ fivem.html            área em construção vinculada a Projetos
@@ -38,7 +39,7 @@ Classes em `glass.css`: `.glass` + variação `--produto | --servico | --tech | 
 A navegação principal é composta exclusivamente por **Início / Serviços / Projetos / Estúdio / Contato**. Produtos individuais, segmentos específicos e áreas experimentais são acessados nas categorias correspondentes, com indicação do estágio real.
 
 - **Serviços:** sites e sistemas, aplicativos, automação e inteligência artificial sob avaliação de viabilidade. A solução para Barbearias é um exemplo contextual de sites e sistemas, não um destaque na home ou no menu.
-- **Projetos:** BIG Rotas (disponível); Meu Tatame e BigLock (em desenvolvimento); FiveM (em construção). Não inventar portfólio de clientes ou casos não autorizados.
+- **Projetos:** Real Ganja Men, Meu Tatame e BigLock (em desenvolvimento); FiveM (em construção). Não inventar portfólio de clientes ou casos não autorizados.
 - **Estúdio:** posicionamento, método e ligação às competências técnicas existentes em `tecnologias.html`.
 - **Início:** hero e fachada animada originais da Base 3 (quatro moradores, duas janelas e pausa); três frentes de serviços, três produtos autorais, método, contato e atualizações. Cena experimental `favela/` permanece fora da produção.
 - **Barbearias:** `barbearias.html` e oferta preservadas (R$ 450 de implantação; R$ 150 por barbeiro/mês; multi-profissional em validação). Domínio .com.br tratado separadamente, demonstração não publicada.
@@ -99,7 +100,15 @@ Duas opções, o site funciona igual nas duas:
 - `assets/img/card-link.png` — imagem que aparece ao colar o link no Discord, WhatsApp ou X
 - O endereço do site está fixo nas tags `og:` das 5 páginas como `https://bigstudiodev.github.io/site-bigstudio/`. Se um dia entrar domínio próprio, trocar essa URL nas 5 páginas.
 
-## BigRotas
+## Real Ganja Men
+
+Página exclusiva do jogo: `real-ganja-men.html`, com `assets/css/real-ganja-men.css`, `assets/js/portao-idade.js` e imagens em `assets/img/ganja/`.
+
+- O conteúdo começa fechado e só abre após a confirmação de 18+ (vale para a aba aberta).
+- Manter o aviso de ficção e não revelar as viradas da história: este repositório é público.
+- O link do jogo ainda não aparece no site.
+
+## BigRotas (fora da vitrine)
 
 Página única, sem catálogo: o botão **Falar com o BigRotas** abre direto a conversa.
 O link fica no `<script>` no fim de `bigrotas.html`, na constante `CONVERSA` — trocar o número antes de publicar.

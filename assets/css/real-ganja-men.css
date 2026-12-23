@@ -1,0 +1,92 @@
+/* Real Ganja Men: página exclusiva. Paleta do jogo (marrom, dourado e creme), escopo isolado em .pagina-rgm. */
+.pagina-rgm{--rgm-fundo:#1b100b;--rgm-painel:#2b1a12;--rgm-borda:#a67b50;--rgm-creme:#ffeacd;--rgm-suave:#dcc0a0;--rgm-ouro:#f5bd3d;background:var(--rgm-fundo);color:var(--rgm-creme)}
+.pagina-rgm [hidden]{display:none!important}
+.pagina-rgm .rodape{background:var(--rgm-fundo)}
+.rgm{overflow-x:clip;background:var(--rgm-fundo)}
+.rgm h1,.rgm h2,.rgm h3,.rgm p,.rgm dl,.rgm dd{margin:0}
+.rgm h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4.2vw,3.5rem);line-height:1.06;letter-spacing:-.02em;text-wrap:balance}
+.rgm-acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.rgm-botao{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border-radius:14px;border:2px solid transparent;font-family:inherit;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color .2s ease,transform .2s ease}
+.rgm-botao--ouro{background:var(--rgm-ouro);border-color:#5a3410;color:#2a1605}
+.rgm-botao--ouro:hover{background:#ffd268;transform:translateY(-2px)}
+.rgm-botao--linha{border-color:var(--rgm-borda);background:rgba(27,16,11,.78);color:var(--rgm-creme)}
+.rgm-botao--linha:hover{background:#3c261a}
+.rgm-botao:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.rgm-botao:focus-visible,.rgm-telas:focus-visible{outline:3px solid #8fc0ff;outline-offset:4px}
+#rgm-titulo:focus{outline:0}
+.rgm-ficcao{font-size:.9rem;line-height:1.6;color:var(--rgm-suave)}
+
+/* portão 18+ */
+.rgm-portao{min-height:calc(100svh - 80px);display:grid;place-items:center;padding:40px 20px;background:linear-gradient(rgba(27,16,11,.62),rgba(27,16,11,.9)),url("../img/ganja/bairro-noite.webp") center/cover}
+.rgm-portao-caixa{width:100%;max-width:540px;padding:clamp(26px,5vw,44px);border:1px solid var(--rgm-borda);border-radius:20px;background:rgba(43,26,18,.95);text-align:center}
+.rgm-portao img{width:min(270px,75%);height:auto;margin:0 auto 26px;display:block}
+.rgm-portao h1{font-family:var(--display);font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.15}
+.rgm-portao p{margin-top:14px;line-height:1.6}
+.rgm-portao .rgm-acoes{flex-direction:column}
+.rgm-portao .rgm-ficcao{margin-top:22px}
+
+/* abertura */
+.rgm-hero{position:relative;isolation:isolate;min-height:min(780px,calc(100svh - 80px));display:flex;align-items:center;padding:clamp(48px,7vw,90px) max(clamp(20px,4vw,64px),calc((100vw - 1412px)/2)) clamp(70px,9vw,120px)}
+.rgm-hero-fundo{position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--rgm-fundo),transparent 30%),linear-gradient(90deg,rgba(27,16,11,.95) 12%,rgba(27,16,11,.72) 42%,transparent 76%),url("../img/ganja/bairro-dia.webp") center 42%/cover}
+.rgm-hero-texto{max-width:560px}
+.rgm-hero-texto h1 img{display:block;width:min(440px,100%);height:auto}
+.rgm-hero-texto p{margin-top:16px;max-width:46ch;font-size:clamp(1.05rem,1.4vw,1.2rem);line-height:1.6}
+.rgm-hero-texto .rgm-chamada{margin-top:30px;max-width:none;font-family:var(--display);font-weight:800;font-size:clamp(1.55rem,2.8vw,2.2rem);line-height:1.15}
+.rgm-hero-texto .rgm-estado{margin-top:20px;font-size:.95rem;color:var(--rgm-ouro)}
+
+/* telas */
+#rgm-telas{scroll-margin-top:50px}
+.rgm-faixa{max-width:1540px;margin-inline:auto;padding:clamp(48px,6vw,90px) clamp(20px,4vw,64px)}
+.rgm-cabeca p{margin-top:14px;max-width:56ch;color:var(--rgm-suave);line-height:1.65;font-size:1.05rem}
+.rgm-telas{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,36px)}
+.rgm-telas figure{margin:0}
+.rgm-telas img{display:block;width:100%;height:auto;aspect-ratio:390/844;object-fit:cover;border:6px solid #0f0806;border-radius:26px;box-shadow:0 0 0 1px var(--rgm-borda)}
+.rgm-telas figcaption{margin-top:18px;color:var(--rgm-suave);line-height:1.55}
+.rgm-telas strong{display:block;margin-bottom:4px;color:var(--rgm-creme);font-size:1.12rem}
+
+/* elenco */
+.rgm-elenco{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rgm-elenco li{display:flex;align-items:flex-end;gap:16px;min-width:0;padding:18px 20px 0 12px;border:1px solid rgba(166,123,80,.5);border-radius:18px;background:var(--rgm-painel);overflow:hidden}
+.rgm-elenco img{width:clamp(112px,11vw,164px);height:auto;flex-shrink:0;display:block}
+.rgm-elenco li>div{align-self:center;min-width:0;padding-bottom:18px}
+.rgm-elenco h3{font-family:var(--display);font-size:1.4rem;line-height:1.15;color:var(--rgm-ouro)}
+.rgm-elenco p{margin-top:8px;line-height:1.5;font-size:.98rem}
+
+/* princípios */
+.rgm-raca{margin-top:30px;background:linear-gradient(0deg,var(--rgm-fundo),transparent 24%,transparent 76%,var(--rgm-fundo)),linear-gradient(rgba(27,16,11,.66),rgba(27,16,11,.66)),url("../img/ganja/bairro-noite.webp") center/cover}
+.rgm-raca-texto{max-width:1540px;margin-inline:auto;padding:clamp(80px,10vw,150px) clamp(20px,4vw,64px)}
+.rgm-raca h2{max-width:17ch}
+.rgm-raca-texto>p{margin-top:20px;max-width:54ch;font-size:1.1rem;line-height:1.65}
+.rgm-raca dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;margin-top:44px}
+.rgm-raca dt{font-weight:700;font-size:1.12rem;color:var(--rgm-ouro)}
+.rgm-raca dd{margin-top:6px;line-height:1.55}
+
+/* fechamento */
+.rgm-final{max-width:760px;margin-inline:auto;padding:clamp(48px,6vw,90px) 20px clamp(64px,8vw,110px);text-align:center}
+.rgm-final p{margin-top:16px;line-height:1.6}
+.rgm-final .rgm-botao{margin-top:28px}
+.rgm-final .rgm-ficcao{margin-top:40px}
+
+/* chamada em Projetos */
+.rgm-destaque{border-color:#a67b50;background:#2b1a12}
+.rgm-destaque .v3-card-index{color:#f5bd3d}
+.rgm-destaque .v3-spotlight-copy p:not(.v3-card-index){color:#ffeacd}
+.rgm-destaque .v3-button--primary{background:#f5bd3d;border-color:#f5bd3d;color:#2a1605}
+.rgm-destaque .v3-button--primary:hover{background:#ffd268}
+.rgm-destaque .v3-spotlight-art{background:linear-gradient(90deg,#2b1a12 3%,transparent 42%),url("../img/ganja/bairro-dia.webp") center/cover}
+.rgm-destaque .v3-spotlight-art img{width:min(340px,76%);height:auto}
+
+@media(max-width:1099px){.rgm-elenco{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:899px){
+.rgm-telas{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:2px 20px 14px}
+.rgm-telas li{flex:0 0 min(250px,72vw);scroll-snap-align:center}
+}
+@media(max-width:680px){
+.rgm-elenco,.rgm-raca dl{grid-template-columns:1fr}
+.rgm-hero{align-items:flex-end;min-height:calc(100svh - 68px);padding-top:150px;padding-bottom:44px}
+.rgm-hero-fundo{background:linear-gradient(0deg,var(--rgm-fundo) 34%,rgba(27,16,11,.66) 66%,transparent),url("../img/ganja/bairro-dia.webp") center top/auto 72% no-repeat}
+.rgm-hero-texto h1 img{width:min(300px,86%)}
+.rgm-hero .rgm-botao{width:100%}
+.rgm-destaque .v3-spotlight-art{background:url("../img/ganja/bairro-dia.webp") center/cover}
+}
+@media(prefers-reduced-motion:reduce){.rgm-botao{transition:none}.rgm-botao:hover{transform:none}}

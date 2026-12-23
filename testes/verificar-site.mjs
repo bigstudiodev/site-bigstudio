@@ -77,7 +77,7 @@ checar((inicioV3.match(/class="v3-project-card"/g) || []).length === 3, 'home V3
 checar(!inicioV3.includes('href="barbearias.html"') && !inicioV3.includes('card-b3'), 'home V3: Barbearias não deve ter destaque próprio');
 checar(servicosV3.includes('href="barbearias.html"') && /multi-profissionais|múltiplos profissionais/.test(servicosV3), 'Serviços V3: caminho contextual e ressalva de Barbearias ausentes');
 checar(!projetosV3.includes('href="barbearias.html"'), 'Projetos V3: Barbearias deve permanecer em Serviços');
-checar(projetosV3.includes('href="bigrotas.html"') && projetosV3.includes('Meu Tatame') && projetosV3.includes('BigLock'), 'Projetos V3: produtos incompletos');
+checar(projetosV3.includes('href="real-ganja-men.html"') && projetosV3.includes('Meu Tatame') && projetosV3.includes('BigLock'), 'Projetos V3: produtos incompletos');
 checar(projetosV3.includes('Em desenvolvimento') && projetosV3.includes('Em construção'), 'Projetos V3: estágios ausentes');
 checar(estudioV3.includes('href="tecnologias.html"'), 'Estúdio V3: falta caminho de competências');
 checar((inicioV3.match(/class="morador"/g) || []).length === 4, 'home V3: fachada com quatro moradores');
@@ -86,6 +86,19 @@ checar((inicioV3.match(/janela-viva/g) || []).length === 2, 'home V3: duas janel
 checar(inicioV3.includes('data-atualizacoes'), 'home V3: atualizações removidas');
 checar(!inicioV3.includes('assets/js/favela.js') && !inicioV3.includes('favela/favela.js'), 'home V3: cena experimental não aprovada');
 checar(readFileSync(join(raiz, 'assets/js/menu.js'), 'utf8').includes('(max-width: 1099px)'), 'menu: breakpoint JS desatualizado');
+
+// BIG Rotas fora da vitrine: a página continua no ar só para quem tem o link
+for (const p of ['index.html', 'projetos.html', 'contato.html', 'sitemap.xml']) {
+  checar(!/big ?rotas/i.test(readFileSync(join(raiz, p), 'utf8')), `${p}: ainda menciona BIG Rotas`);
+}
+checar(/name="robots" content="noindex/.test(rotas), 'bigrotas: deve ficar fora dos buscadores');
+
+// Real Ganja Men: portão 18+, conteúdo fechado por padrão e aviso de ficção
+const rgm = readFileSync(join(raiz, 'real-ganja-men.html'), 'utf8');
+checar(rgm.includes('data-portao-entrar') && rgm.includes('assets/js/portao-idade.js'), 'ganja: portão 18+ ausente');
+checar(/data-portao-conteudo hidden/.test(rgm), 'ganja: conteúdo deve começar fechado');
+checar((rgm.match(/obra de ficção/gi) || []).length >= 2, 'ganja: aviso de ficção ausente');
+checar(inicioV3.includes('href="real-ganja-men.html"') && sMapa.includes('/real-ganja-men.html'), 'ganja: falta na home ou no sitemap');
 
 console.log(falhas.length ? falhas.join('\n') : `OK — ${paginas.length} páginas verificadas`);
 process.exit(falhas.length ? 1 : 0);

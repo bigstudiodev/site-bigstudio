@@ -366,9 +366,9 @@ h2{letter-spacing:-.015em}
   .menu .menu-contato{margin:0;background:none;border-color:transparent;color:var(--tinta);font-weight:500}
   .menu .menu-contato:hover{background:rgba(255,255,255,.07);color:var(--tinta)}
 }
-@media (min-width:1500px){
+@media (min-width:1100px){
   .topo-cta{
-    display:inline-flex;align-items:center;gap:10px;flex-shrink:0;min-height:46px;padding:0 22px;
+    display:inline-flex;align-items:center;gap:10px;flex-shrink:0;min-height:46px;padding:0 clamp(16px,1.5vw,22px);
     border-radius:999px;background:var(--verde);color:#04110a;font-weight:700;font-size:.92rem;text-decoration:none;
     box-shadow:0 0 22px rgba(34,197,94,.35);transition:background-color .2s var(--ease),transform .2s var(--ease);
   }
