@@ -30,6 +30,11 @@ site-bigstudio/
    └─ img/               recursos visuais existentes
 ```
 
+## Cores da família
+
+O site usa a noite do bairro como cor da casa: roxo-escuro, texto creme e dourado para agir (`:root` em `glass.css`). Verde só na marca e em "disponível".
+Cada produto troca os mesmos tokens na própria página: Real Ganja Men (marrom) em `real-ganja-men.css`, Meu Financeiro (verde do app) em `financeiro.css`.
+
 ## Sistema Glass (V2.0)
 
 Classes em `glass.css`: `.glass` + variação `--produto | --servico | --tech | --info`, estado `.estado` (`--disponivel | --pesquisa`) e grade `.areas`. Adicione `data-revelar` para a entrada suave. Sem `backdrop-filter` o card usa fundo opaco; `prefers-reduced-motion` desliga os movimentos.

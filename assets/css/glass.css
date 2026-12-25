@@ -19,32 +19,39 @@
 
 /* 1. tokens ---------------------------------------------- */
 :root{
-  --cal:#05060a;
-  --muro:#05060a;
-  --grafite:#0d0f14;
-  --tinta-suave:#C9CFCB;
-  --linha:rgba(255,255,255,.12);
+  /* Cores da casa: a noite do bairro (roxo-escuro), texto creme e dourado para agir.
+     Verde fica só para "disponível" e para a marca. Cada produto troca estes tokens na própria página. */
+  --cal:#140D1A;
+  --muro:#140D1A;
+  --grafite:#21172A;
+  --tinta:#FFF1DF;
+  --tinta-suave:#D9C8C8;
+  --ouro:#F5BD3D;
+  --ouro-claro:#FFD268;
+  --sobre-ouro:#2A1605;
+  --linha:rgba(255,226,190,.16);
 
-  --vidro:rgba(20,23,30,.52);
-  --vidro-forte:rgba(14,16,22,.78);
+  --vidro:rgba(27,20,30,.52);
+  --vidro-forte:rgba(19,14,22,.78);
   --vidro-borda:rgba(255,255,255,.14);
   --vidro-borda-forte:rgba(255,255,255,.26);
   --vidro-reflexo:rgba(255,255,255,.07);
   --vidro-sombra:0 10px 32px rgba(0,0,0,.38);
   --vidro-desfoque:14px;
   --raio:16px;
+  --raio-botao:14px;
   --raio-pequeno:10px;
 
-  --brilho-verde:rgba(34,197,94,.16);
-  --brilho-azul:rgba(111,168,255,.16);
-  --brilho-amarelo:rgba(240,180,41,.14);
+  --brilho-verde:rgba(123,60,160,.20);
+  --brilho-azul:rgba(245,140,61,.09);
+  --brilho-amarelo:rgba(245,189,61,.08);
 
   --ease:cubic-bezier(.2,.7,.3,1);
   --favela-opacidade:.05;
 
   --display:"Bricolage Grotesque","Bricolage Ajuste","Chivo",system-ui,-apple-system,"Segoe UI",sans-serif;
   --corpo:"Chivo","Chivo Ajuste",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --mono:"Chivo Mono","Chivo Mono Ajuste",ui-monospace,"SF Mono",Menlo,monospace;
+  --mono:var(--corpo);
 }
 
 /* 2. fundo ----------------------------------------------- */
@@ -83,13 +90,13 @@ body{
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .glass,.cartao,.caixa,.passo,.bigrotas-passos li,.bigrotas-confianca article,
   .bigrotas-plano,.bigrotas-perguntas details,.frentes .caminho,.topo{
-    background:#12151c;
+    background:#19121C;
   }
 }
 
 /* Variações de acento (borda superior discreta) */
 .glass--produto{--acento:var(--azulejo)}
-.glass--servico{--acento:var(--verde)}
+.glass--servico{--acento:var(--ouro)}
 .glass--tech{--acento:var(--amarelo)}
 .glass--info{--acento:var(--tinta-suave)}
 .glass--produto,.glass--servico,.glass--tech,.glass--info{
@@ -126,26 +133,26 @@ body{
 
 /* 4. navegação ------------------------------------------- */
 .topo{
-  background:rgba(8,9,13,.62);
+  background:color-mix(in srgb,var(--cal) 82%,transparent);
   -webkit-backdrop-filter:blur(18px) saturate(140%);
   backdrop-filter:blur(18px) saturate(140%);
   border-bottom:1px solid var(--vidro-borda);
   box-shadow:0 8px 28px rgba(0,0,0,.28);
 }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .topo{background:#0a0c10}
+  .topo{background:#0E0A10}
 }
 .menu a{transition:color .2s var(--ease)}
 .menu a span{border-bottom-width:2px;transition:border-color .2s var(--ease)}
-.menu a[aria-current="page"] span{border-bottom-color:var(--verde)}
+.menu a[aria-current="page"] span{border-bottom-color:var(--ouro)}
 .menu a:hover,.menu a[aria-current="page"]{color:var(--tinta)}
 .menu a:hover span{border-bottom-color:var(--azulejo)}
 .menu .menu-contato{
-  background:var(--verde);border-color:var(--verde);color:#04110a;font-weight:700;
+  background:var(--ouro);border-color:var(--ouro);color:#0B080D;font-weight:700;
   border-radius:999px;transition:background-color .2s var(--ease),transform .2s var(--ease);
 }
 .menu .menu-contato:hover,.menu .menu-contato[aria-current="page"]{
-  background:var(--verde-hover);border-color:var(--verde-hover);color:#04110a;
+  background:var(--ouro-claro);border-color:var(--ouro-claro);color:#0B080D;
 }
 .menu-toggle{
   background:var(--vidro);border-color:var(--vidro-borda-forte);border-radius:12px;
@@ -155,12 +162,12 @@ body{
 @media (max-width:1099px){
   /* O menu fica dentro do cabeçalho (que já tem desfoque): fundo opaco evita ver o conteúdo por trás. */
   .menu-pronto .menu{
-    background:#080a0e;border-bottom:1px solid var(--vidro-borda);
+    background:#0C080E;border-bottom:1px solid var(--vidro-borda);
     box-shadow:0 18px 32px rgba(0,0,0,.55);
   }
   .menu .menu-contato{margin-top:16px}
 }
-.rodape{border-top:1px solid var(--vidro-borda);background:rgba(8,9,13,.5)}
+.rodape{border-top:1px solid var(--vidro-borda);background:rgba(11,8,13,.5)}
 .rodape a{padding-block:12px;display:inline-block}
 
 /* 5. botões e formulários -------------------------------- */
@@ -169,15 +176,15 @@ body{
   border:1px solid var(--vidro-borda-forte);color:var(--tinta);
   transition:background-color .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease);
 }
-.btn-cheio{background:var(--verde);border-color:var(--verde);color:#04110a}
-.btn-cheio:hover{box-shadow:0 8px 24px rgba(34,197,94,.28)}
+.btn-cheio{background:var(--ouro);border-color:var(--ouro);color:#0B080D}
+.btn-cheio:hover{box-shadow:0 8px 24px rgba(245,189,61,.28)}
 .btn-vazio{background:rgba(255,255,255,.04)}
 .btn-vazio:hover{background:rgba(255,255,255,.1);border-color:var(--tinta)}
 @media(hover:hover){.btn:hover{transform:translateY(-2px)}}
 .btn:active{transform:translateY(0) scale(.98)}
 
 .campo input,.campo select,.campo textarea{
-  background:rgba(8,9,13,.7);border:1px solid var(--vidro-borda-forte);
+  background:rgba(11,8,13,.7);border:1px solid var(--vidro-borda-forte);
   border-radius:var(--raio-pequeno);color:var(--tinta);min-height:46px;
   transition:border-color .2s var(--ease),box-shadow .2s var(--ease);
 }
@@ -227,7 +234,7 @@ body{
 
 /* hero */
 .capa .destaque{
-  background:linear-gradient(90deg,var(--verde),var(--azulejo) 55%,var(--amarelo));
+  background:linear-gradient(90deg,var(--ouro),var(--azulejo) 55%,var(--amarelo));
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
 .fachada-cena{
@@ -353,15 +360,15 @@ h2{letter-spacing:-.015em}
   .menu{
     flex-wrap:nowrap;gap:2px;padding:5px;margin-inline:auto;
     border:1px solid var(--vidro-borda-forte);border-radius:999px;
-    background:rgba(9,13,24,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 8px 24px rgba(0,0,0,.25);
+    background:rgba(18,12,21,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 8px 24px rgba(0,0,0,.25);
   }
   .menu a{min-height:40px;padding:0 clamp(7px,.7vw,13px);border:1px solid transparent;border-radius:999px;font-size:clamp(.8rem,.9vw,.9rem);color:var(--tinta)}
   .menu a span,.menu a[aria-current="page"] span{border:0;padding:0}
   .menu a:hover{background:rgba(255,255,255,.07)}
   .menu a:hover span{border:0}
   .menu a[aria-current="page"],.menu .menu-contato[aria-current="page"]{
-    color:#41E07E;border-color:rgba(65,224,126,.8);background:rgba(34,197,94,.09);
-    box-shadow:0 0 16px rgba(34,197,94,.22),inset 0 0 10px rgba(34,197,94,.12);
+    color:#F5BD3D;border-color:rgba(245,189,61,.8);background:rgba(245,189,61,.09);
+    box-shadow:0 0 16px rgba(245,189,61,.22),inset 0 0 10px rgba(245,189,61,.12);
   }
   .menu .menu-contato{margin:0;background:none;border-color:transparent;color:var(--tinta);font-weight:500}
   .menu .menu-contato:hover{background:rgba(255,255,255,.07);color:var(--tinta)}
@@ -369,8 +376,8 @@ h2{letter-spacing:-.015em}
 @media (min-width:1100px){
   .topo-cta{
     display:inline-flex;align-items:center;gap:10px;flex-shrink:0;min-height:46px;padding:0 clamp(16px,1.5vw,22px);
-    border-radius:999px;background:var(--verde);color:#04110a;font-weight:700;font-size:.92rem;text-decoration:none;
-    box-shadow:0 0 22px rgba(34,197,94,.35);transition:background-color .2s var(--ease),transform .2s var(--ease);
+    border-radius:999px;background:var(--ouro);color:#0B080D;font-weight:700;font-size:.92rem;text-decoration:none;
+    box-shadow:0 0 22px rgba(245,189,61,.35);transition:background-color .2s var(--ease),transform .2s var(--ease);
   }
-  .topo-cta:hover{background:#3BE07A;transform:translateY(-1px)}
+  .topo-cta:hover{background:#F5BD3D;transform:translateY(-1px)}
 }

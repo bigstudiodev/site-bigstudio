@@ -58,7 +58,7 @@ for (const p of paginas) {
   checar(JSON.stringify(destinos) === JSON.stringify(menuEsperado), `${p}: navegação V3 inconsistente`);
   checar(!menu.includes('href="barbearias.html"'), `${p}: Barbearias não deve estar no menu principal`);
   checar(html.includes('href="#conteudo-principal"') && html.includes('id="conteudo-principal"'), `${p}: falta atalho para conteúdo principal`);
-  checar(html.includes('v3-footer-links') && html.includes('assets/css/v3.css?v=1'), `${p}: rodapé/estilo V3 ausente`);
+  checar(html.includes('v3-footer-links') && html.includes('assets/css/v3.css?v=2'), `${p}: rodapé/estilo V3 ausente`);
 }
 const sMapa = readFileSync(join(raiz, 'sitemap.xml'), 'utf8');
 for (const p of ['servicos.html', 'projetos.html', 'estudio.html']) {

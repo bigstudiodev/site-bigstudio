@@ -13,11 +13,11 @@
   --recuo-inicio:max(var(--pad-inicio),calc((100vw - var(--largura-inicio)) / 2 + var(--pad-inicio)));
   --largura-inicio:1540px;
   --altura-topo:80px;
-  --noite:#050912;
-  --noite-azul:#0a1428;
-  --verde-b3:#3ADB72;
-  --texto-b3:#E4E8EC;
-  --apoio-b3:#C9D0D7;
+  --noite:#140D1A;
+  --noite-azul:#24163A;
+  --verde-b3:var(--ouro);
+  --texto-b3:var(--tinta);
+  --apoio-b3:var(--tinta-suave);
 }
 .pagina-inicio main{overflow-x:clip}
 .visualmente-oculto{
@@ -31,9 +31,9 @@
 .inicio-hero::before{
   content:"";position:absolute;inset:0;z-index:-2;
   background:
-    radial-gradient(55% 70% at 18% 38%,rgba(38,72,140,.20),transparent 70%),
-    radial-gradient(40% 55% at 60% 100%,rgba(240,150,40,.07),transparent 70%),
-    linear-gradient(180deg,var(--noite) 0%,var(--noite-azul) 58%,var(--cal) 100%);
+    linear-gradient(0deg,var(--cal),transparent 34%),
+    linear-gradient(90deg,var(--cal) 8%,rgba(20,13,26,.78) 40%,rgba(20,13,26,.25) 78%),
+    url("../img/ganja/bairro-noite.webp") center 6%/cover;
 }
 .inicio-conteudo{position:relative;z-index:2;min-width:0}
 
@@ -55,7 +55,7 @@
   font-family:Knewave,"Marker Felt","Segoe Print",cursive;font-weight:400;
   font-size:clamp(2.4rem,4.6vw,4.7rem);line-height:1.08;letter-spacing:.005em;
   transform:rotate(-1.2deg);transform-origin:left center;
-  text-shadow:0 0 26px rgba(34,197,94,.28),0 2px 0 rgba(0,0,0,.35);
+  text-shadow:0 0 0 rgba(245,189,61,.28),0 2px 0 rgba(0,0,0,.35);
 }
 .inicio-apoio{
   margin:clamp(14px,1.4vw,22px) 0 0;max-width:21.5em;color:var(--texto-b3);
@@ -71,11 +71,11 @@
   transition:transform .2s var(--ease),box-shadow .2s var(--ease),background-color .2s var(--ease),border-color .2s var(--ease);
 }
 .botao-b3 .icone{width:20px;height:20px}
-.botao-b3--cheio{background:var(--verde-b3);color:#04140A;box-shadow:0 0 30px rgba(58,219,114,.35),inset 0 1px 0 rgba(255,255,255,.35)}
-.botao-b3--cheio:hover{background:#4FE683;box-shadow:0 0 40px rgba(58,219,114,.5)}
-.botao-b3-icone{display:grid;place-items:center;width:28px;height:28px;margin-left:-8px;border-radius:50%;background:#06150C;color:var(--verde-b3)}
+.botao-b3--cheio{background:var(--verde-b3);color:#0D090F;box-shadow:0 0 30px rgba(245,189,61,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+.botao-b3--cheio:hover{background:var(--ouro);box-shadow:0 0 40px rgba(245,189,61,.5)}
+.botao-b3-icone{display:grid;place-items:center;width:28px;height:28px;margin-left:-8px;border-radius:50%;background:#0F0A11;color:var(--verde-b3)}
 .botao-b3-icone .icone{width:16px;height:16px}
-.botao-b3--contorno{border:1.5px solid rgba(255,255,255,.72);background:rgba(5,8,15,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.botao-b3--contorno{border:1.5px solid rgba(255,255,255,.72);background:rgba(11,7,13,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .botao-b3--contorno:hover{border-color:#fff;background:rgba(255,255,255,.08)}
 .botao-b3--seta .icone{order:2}
 @media(hover:hover){.botao-b3:hover{transform:translateY(-2px)}}
@@ -85,7 +85,7 @@
 /* A cena animada original (casas, moradores, janelas, pausa) fica na moldura de vidro, sobre o cenário. */
 .pagina-inicio .fachada-cena{
   position:relative;z-index:2;
-  background:linear-gradient(160deg,rgba(255,255,255,.07),transparent 45%),rgba(8,12,22,.64);
+  background:linear-gradient(160deg,rgba(255,255,255,.07),transparent 45%),rgba(16,11,19,.64);
   border-color:rgba(255,255,255,.2);
   box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 34px rgba(80,140,255,.10),inset 0 1px 0 rgba(255,255,255,.09);
 }
@@ -101,13 +101,13 @@
   list-style:none;margin:0;padding:clamp(14px,1.4vw,22px) 0;
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
   border-radius:20px;border:1px solid rgba(255,255,255,.24);
-  background:linear-gradient(90deg,rgba(9,14,26,.74),rgba(12,16,26,.62) 55%,rgba(42,26,12,.5));
+  background:linear-gradient(90deg,rgba(19,13,22,.74),rgba(21,14,24,.62) 55%,rgba(42,26,12,.5));
   -webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);
   box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.09);
 }
 .inicio-painel li{display:flex;align-items:center;justify-content:center;gap:clamp(12px,1.4vw,22px);min-width:0;padding:4px clamp(12px,2vw,36px)}
 .inicio-painel li + li{border-left:1px solid rgba(255,255,255,.14)}
-.inicio-painel .icone{width:clamp(30px,2.7vw,42px);height:clamp(30px,2.7vw,42px);stroke-width:1.6;color:var(--verde-b3);filter:drop-shadow(0 0 8px rgba(58,219,114,.35))}
+.inicio-painel .icone{width:clamp(30px,2.7vw,42px);height:clamp(30px,2.7vw,42px);stroke-width:1.6;color:var(--verde-b3);filter:drop-shadow(0 0 8px rgba(245,189,61,.35))}
 .inicio-painel li:nth-child(3) .icone{color:#F4C02C;filter:drop-shadow(0 0 8px rgba(244,192,44,.35))}
 .inicio-painel p{margin:0;min-width:0}
 .inicio-painel strong{display:block;white-space:nowrap;font-family:var(--display);font-weight:800;font-size:clamp(1.15rem,1.75vw,1.75rem);line-height:1.1;letter-spacing:-.01em}
@@ -124,7 +124,7 @@
   border-radius:18px;overflow:hidden;color:var(--tinta);text-decoration:none;
   background:
     radial-gradient(110% 80% at 100% 0%,color-mix(in srgb,var(--cor) 15%,transparent),transparent 62%),
-    linear-gradient(180deg,rgba(14,19,32,.88),rgba(7,10,18,.94));
+    linear-gradient(180deg,rgba(25,17,29,.88),rgba(14,9,16,.94));
   border:1px solid color-mix(in srgb,var(--cor) 62%,transparent);
   box-shadow:0 0 22px -6px color-mix(in srgb,var(--cor) 55%,transparent),inset 0 1px 0 rgba(255,255,255,.07),0 20px 40px rgba(0,0,0,.42);
   transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s var(--ease);
@@ -140,7 +140,7 @@
 .card-ciano{--cor:#61D8CB}
 @media(hover:hover){
   .card-b3:hover{transform:translateY(-4px);box-shadow:0 0 34px -4px color-mix(in srgb,var(--cor) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.1),0 24px 48px rgba(0,0,0,.5)}
-  .card-b3:hover .card-seta{background:var(--cor);color:#05070d}
+  .card-b3:hover .card-seta{background:var(--cor);color:#0A060C}
 }
 .card-arte{
   position:absolute;z-index:-1;top:4%;right:-7%;width:60%;height:96%;opacity:.4;pointer-events:none;
@@ -158,7 +158,7 @@
 .card-b3 h3{margin:clamp(14px,1.5vw,22px) 0 6px;font-family:var(--display);font-weight:800;font-size:clamp(1.08rem,1.4vw,1.36rem);line-height:1.1;letter-spacing:-.01em}
 .card-b3 p{margin:0 0 16px;max-width:21ch;font-size:clamp(.84rem,.98vw,.97rem);line-height:1.42;color:#D3D9DF;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 .card-selo{
-  position:absolute;top:clamp(14px,1.4vw,22px);right:clamp(12px,1.2vw,18px);margin:0;background:rgba(5,7,13,.88);padding:2px 9px;border:1px solid color-mix(in srgb,var(--cor) 70%,transparent);border-radius:999px;
+  position:absolute;top:clamp(14px,1.4vw,22px);right:clamp(12px,1.2vw,18px);margin:0;background:rgba(10,6,12,.88);padding:2px 9px;border:1px solid color-mix(in srgb,var(--cor) 70%,transparent);border-radius:999px;
   font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#FFFFFF;
 }
 .card-seta{
@@ -184,7 +184,7 @@
 /* 9. responsivo ------------------------------------------- */
 @media (min-width:820px){
   /* O cenário ocupa o fundo do hero desde o topo, por trás do cabeçalho translúcido. */
-  .pagina-inicio .topo{background:linear-gradient(180deg,rgba(3,5,11,.5),rgba(3,5,11,.12));border-bottom-color:transparent;box-shadow:none}
+  .pagina-inicio .topo{background:linear-gradient(180deg,rgba(8,5,9,.5),rgba(8,5,9,.12));border-bottom-color:transparent;box-shadow:none}
   .inicio-hero{
     margin-top:calc(-1 * var(--altura-topo));
     min-height:clamp(470px,34.2vw,560px);
