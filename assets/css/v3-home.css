@@ -1,12 +1,22 @@
-/* Home V3: preserva o hero e a fachada Base 3, reorganizando os blocos editoriais. */
-.pagina-inicio .inicio-painel ul{grid-template-columns:repeat(3,minmax(0,1fr))}
-.pagina-inicio .inicio-painel li:nth-child(3){border-left:1px solid rgba(255,255,255,.14)}
-.pagina-inicio .inicio-painel strong{font-size:clamp(1.12rem,1.6vw,1.6rem)}
-.pagina-inicio .v3-project-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* Página inicial, abaixo da capa: vitrine de projetos e lista de serviços. */
 .v3-section-end{display:flex;justify-content:flex-end;margin-top:26px}
 .v3-home-story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:32px 72px;align-items:end;margin-bottom:50px}
 .v3-home-story h2{max-width:17ch;font-size:clamp(2.2rem,4.5vw,4.2rem);line-height:1.04;margin:16px 0 0}
 .v3-home-story p:not(.v3-eyebrow){max-width:55ch;margin:0 0 22px;color:var(--tinta-suave);line-height:1.7;font-size:1.03rem}
-@media(max-width:1023px){.pagina-inicio .v3-project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pagina-inicio .v3-project-grid .v3-project-card:last-child{grid-column:1/-1}}
-@media(max-width:819px){.pagina-inicio .inicio-painel li{flex-direction:row;align-items:center;gap:10px;padding:16px}.pagina-inicio .inicio-painel ul{grid-template-columns:1fr}.pagina-inicio .inicio-painel li+li{border-left:0;border-top:1px solid rgba(255,255,255,.14)}.pagina-inicio .inicio-painel li:nth-child(3){border-left:0}.v3-home-story{grid-template-columns:1fr;gap:20px}}
-@media(max-width:680px){.pagina-inicio .v3-project-grid{grid-template-columns:1fr}.pagina-inicio .v3-project-grid .v3-project-card:last-child{grid-column:auto}.v3-section-end{justify-content:flex-start}.v3-home-story{margin-bottom:35px}}
+.pagina-inicio .vitrine{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}
+.pagina-inicio .vitrine-jogo{grid-row:span 2;justify-content:flex-end;min-height:520px;overflow:hidden;border-color:#A67B50;background:linear-gradient(0deg,#1B100B 14%,rgba(27,16,11,.35) 58%,rgba(27,16,11,.1)),url("../img/ganja/bairro-dia.webp") center 40%/cover}
+.vitrine-arte{flex:1;display:grid;place-items:center;padding-bottom:20px}
+.vitrine-arte img{width:min(400px,86%);height:auto}
+.vitrine-jogo .vitrine-texto{display:flex;flex-direction:column}
+.pagina-inicio .vitrine-jogo h3{font-size:clamp(2rem,3.4vw,3.2rem)}
+.pagina-inicio .vitrine-jogo p:not(.v3-card-index){color:#FFEACD;font-size:1.08rem}
+.servicos-lista{border-top:1px solid rgba(255,255,255,.16)}
+.servicos-lista .v3-service-card{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) 190px;align-items:center;gap:12px 40px;min-height:0;padding:30px 8px;border:0;border-bottom:1px solid rgba(255,255,255,.16);border-radius:0;background:none;box-shadow:none}
+.servicos-lista .v3-service-card::before{content:none}
+.servicos-lista .v3-service-card h3{margin:0;font-size:clamp(1.6rem,2.6vw,2.4rem)}
+.servicos-lista .v3-service-card p{max-width:52ch;font-size:1.05rem}
+.servicos-lista .v3-card-arrow{justify-self:end;margin:0;padding:0;font-weight:700;font-size:.95rem}
+.servicos-lista .v3-service-card:hover{transform:none;background:rgba(245,189,61,.07)}
+@media(max-width:900px){.pagina-inicio .vitrine{grid-template-columns:1fr}.pagina-inicio .vitrine-jogo{min-height:440px}.servicos-lista .v3-service-card{grid-template-columns:1fr;padding-block:26px}.servicos-lista .v3-card-arrow{justify-self:start}}
+@media(max-width:819px){.v3-home-story{grid-template-columns:1fr;gap:20px}}
+@media(max-width:680px){.v3-home-story{margin-bottom:0}}

@@ -14,7 +14,6 @@ site-bigstudio/
 ├─ bigrotas.html         fora da vitrine e dos buscadores; só abre pelo link direto
 ├─ aplicativos.html      projetos Meu Tatame e BigLock (Meu Financeiro oculto)
 ├─ tecnologias.html      detalhamento técnico vinculado ao Estúdio
-├─ fivem.html            área em construção vinculada a Projetos
 ├─ privacidade*.html, termos.html    páginas legais preservadas
 ├─ meu-financeiro.html   preservada, fora da navegação, vitrine e sitemap
 ├─ robots.txt, sitemap.xml
@@ -45,9 +44,9 @@ Classes em `glass.css`: `.glass` + variação `--produto | --servico | --tech | 
 A navegação principal é composta exclusivamente por **Início / Serviços / Projetos / Estúdio / Contato**. Produtos individuais, segmentos específicos e áreas experimentais são acessados nas categorias correspondentes, com indicação do estágio real.
 
 - **Serviços:** sites e sistemas, aplicativos, automação e inteligência artificial sob avaliação de viabilidade. A solução para Barbearias é um exemplo contextual de sites e sistemas, não um destaque na home ou no menu.
-- **Projetos:** Real Ganja Men, Meu Tatame e BigLock (em desenvolvimento); FiveM (em construção). Não inventar portfólio de clientes ou casos não autorizados.
+- **Projetos:** Real Ganja Men, Meu Tatame e BigLock (em desenvolvimento). Não inventar portfólio de clientes ou casos não autorizados.
 - **Estúdio:** posicionamento, método e ligação às competências técnicas existentes em `tecnologias.html`.
-- **Início:** capa com o título "A tecnologia também nasce aqui." e a pintura noturna do bairro, com janelas que acendem (três camadas em `assets/img/bairro/`, pausa em `bairro.js`); três frentes de serviços, três produtos autorais, método, contato e atualizações. Cena experimental `favela/` permanece fora da produção.
+- **Início:** capa com o título "A tecnologia também nasce aqui." e a pintura noturna do bairro, com janelas que acendem (três camadas em `assets/img/bairro/`, pausa em `bairro.js`); quatro casas clicáveis (`.casa`, posição em pontos da pintura; cada uma abre a `<dialog>` de mesmo nome), vitrine de projetos, serviços, estúdio, contato e atualizações. Cena experimental `favela/` permanece fora da produção.
 - **Barbearias:** `barbearias.html` e oferta preservadas (R$ 450 de implantação; R$ 150 por barbeiro/mês; multi-profissional em validação). Domínio .com.br tratado separadamente, demonstração não publicada.
 - **Menu responsivo:** até 1099 px, menu móvel; a partir de 1100 px, navegação desktop. Não modificar `menu.js` isoladamente do CSS.
 
@@ -71,7 +70,7 @@ Abra `assets/js/produtos.js`, copie um bloco e edite:
 ```js
 {
   nome: "Nome do produto",
-  categoria: "fivem",              // app | fivem
+  categoria: "app",
   etiqueta: "Pronto · entrega em X dias",
   resumo: "Uma linha do que ele faz.",
   pontos: ["Ponto 1", "Ponto 2", "Ponto 3"],
@@ -83,7 +82,6 @@ Abra `assets/js/produtos.js`, copie um bloco e edite:
 
 - Domínio próprio (opcional; hoje o site vive no endereço do GitHub Pages)
 
-- Página FiveM está em construção. Os três exemplos continuam guardados em `produtos.js`; quando ela voltar, é só recolocar o `<div class="grade" data-lista="fivem"></div>`
 - Domínio próprio, fonte oficial da marca (se existir) e hospedagem local das fontes, pendentes de confirmação
 
 ## Publicar

@@ -258,9 +258,6 @@ body{
 .pagina-bigrotas .bigrotas-perguntas details[open]{border-color:var(--vidro-borda-forte)}
 .pagina-bigrotas .bigrotas-arte img{border:1px solid var(--vidro-borda);box-shadow:var(--vidro-sombra)}
 
-/* FiveM: mantém sinalização de construção */
-.pagina-fivem .fivem-marca{border-radius:var(--raio);border-color:var(--vidro-borda);background:var(--vidro)}
-.pagina-fivem .fivem-valores{border-color:var(--vidro-borda)}
 
 /* 8. movimento ------------------------------------------- */
 /* Só esconde quando o JS confirmou que vai revelar (html.js-movimento). */
@@ -302,11 +299,11 @@ body{
 /* Títulos grandes: sem apertar as letras */
 h1{letter-spacing:0}
 h2{letter-spacing:0}
-.fivem-hero h1,.bigrotas-hero h1,.fivem-editorial-copy h2,.fivem-contato h2,
+.bigrotas-hero h1,
 .bigrotas-intro h2,.bigrotas-produto-intro h2,.bigrotas-plano-copy h2,.bigrotas-final h2,.bigrotas-faq-titulo h2,
 .bigrotas-confianca h2{letter-spacing:0}
 .bigrotas-preco > strong{letter-spacing:0}
-.fivem-hero h1,.bigrotas-hero h1{line-height:.98}
+.bigrotas-hero h1{line-height:.98}
 
 /* Tecnologias: 5 cards em 3 + 2, com a última linha centralizada e cards do mesmo tamanho */
 @media(min-width:640px){

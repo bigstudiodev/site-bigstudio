@@ -87,11 +87,6 @@ function montarCartao(p, vitrine = false){
     link.href = p.url;
     link.textContent = (p.chamada || "Conhecer") + " →";
     artigo.appendChild(link);
-  } else if (emVitrine) {
-    const estado = document.createElement("p");
-    estado.className = "app-em-breve";
-    estado.textContent = "Em desenvolvimento";
-    artigo.appendChild(estado);
   }
 
   return artigo;

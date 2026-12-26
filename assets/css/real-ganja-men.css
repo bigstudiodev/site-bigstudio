@@ -34,6 +34,14 @@
 .rgm-hero-texto .rgm-chamada{margin-top:30px;max-width:none;font-family:var(--display);font-weight:800;font-size:clamp(1.55rem,2.8vw,2.2rem);line-height:1.15}
 .rgm-hero-texto .rgm-estado{margin-top:20px;font-size:.95rem;color:var(--rgm-ouro)}
 
+/* vídeo */
+.rgm-ver{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:36px clamp(40px,7vw,110px)}
+.rgm-aparelho{position:relative;width:min(320px,78vw);justify-self:center}
+.rgm-aparelho video{display:block;width:100%;height:auto;aspect-ratio:390/844;border:6px solid #0f0806;border-radius:26px;box-shadow:0 0 0 1px var(--rgm-borda)}
+.rgm-video-botao{position:absolute;right:18px;bottom:18px;min-height:44px;padding:0 16px;border:1px solid var(--rgm-borda);border-radius:12px;background:rgba(27,16,11,.92);color:var(--rgm-creme);font:700 .92rem var(--corpo);cursor:pointer}
+.rgm-video-botao:focus-visible{outline:3px solid #8fc0ff;outline-offset:3px}
+.rgm-ver .rgm-botao{margin-top:28px}
+
 /* telas */
 #rgm-telas{scroll-margin-top:50px}
 .rgm-faixa{max-width:1540px;margin-inline:auto;padding:clamp(48px,6vw,90px) clamp(20px,4vw,64px)}
@@ -78,6 +86,7 @@
 
 @media(max-width:1099px){.rgm-elenco{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:899px){
+.rgm-ver{grid-template-columns:1fr}
 .rgm-telas{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:2px 20px 14px}
 .rgm-telas li{flex:0 0 min(250px,72vw);scroll-snap-align:center}
 }

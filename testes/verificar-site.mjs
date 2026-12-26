@@ -58,7 +58,7 @@ for (const p of paginas) {
   checar(JSON.stringify(destinos) === JSON.stringify(menuEsperado), `${p}: navegação V3 inconsistente`);
   checar(!menu.includes('href="barbearias.html"'), `${p}: Barbearias não deve estar no menu principal`);
   checar(html.includes('href="#conteudo-principal"') && html.includes('id="conteudo-principal"'), `${p}: falta atalho para conteúdo principal`);
-  checar(html.includes('v3-footer-links') && html.includes('assets/css/v3.css?v=3'), `${p}: rodapé/estilo V3 ausente`);
+  checar(html.includes('v3-footer-links') && html.includes('assets/css/v3.css?v=4'), `${p}: rodapé/estilo V3 ausente`);
 }
 const sMapa = readFileSync(join(raiz, 'sitemap.xml'), 'utf8');
 for (const p of ['servicos.html', 'projetos.html', 'estudio.html']) {
@@ -73,16 +73,19 @@ const servicosV3 = readFileSync(join(raiz, 'servicos.html'), 'utf8');
 const projetosV3 = readFileSync(join(raiz, 'projetos.html'), 'utf8');
 const estudioV3 = readFileSync(join(raiz, 'estudio.html'), 'utf8');
 checar((inicioV3.match(/class="v3-service-card"/g) || []).length === 3, 'home V3: esperados três grupos de serviços');
-checar((inicioV3.match(/class="v3-project-card"/g) || []).length === 3, 'home V3: esperados três produtos autorais');
+checar((inicioV3.match(/class="v3-project-card[ "]/g) || []).length === 3, 'home V3: esperados três produtos autorais');
 checar(!inicioV3.includes('href="barbearias.html"') && !inicioV3.includes('card-b3'), 'home V3: Barbearias não deve ter destaque próprio');
 checar(servicosV3.includes('href="barbearias.html"') && /multi-profissionais|múltiplos profissionais/.test(servicosV3), 'Serviços V3: caminho contextual e ressalva de Barbearias ausentes');
 checar(!projetosV3.includes('href="barbearias.html"'), 'Projetos V3: Barbearias deve permanecer em Serviços');
 checar(projetosV3.includes('href="real-ganja-men.html"') && projetosV3.includes('Meu Tatame') && projetosV3.includes('BigLock'), 'Projetos V3: produtos incompletos');
-checar(projetosV3.includes('Em desenvolvimento') && projetosV3.includes('Em construção'), 'Projetos V3: estágios ausentes');
+checar(projetosV3.includes('em desenvolvimento') && inicioV3.includes('em desenvolvimento'), 'Projetos V3: estágios ausentes');
 checar(estudioV3.includes('href="tecnologias.html"'), 'Estúdio V3: falta caminho de competências');
 checar((inicioV3.match(/class="bairro-luzes /g) || []).length === 3, 'home: bairro com três camadas de luz');
 checar(inicioV3.includes('class="cena-controle"') && inicioV3.includes('assets/js/bairro.js'), 'home: controle de pausa das luzes ausente');
 checar(inicioV3.includes('A tecnologia') && inicioV3.includes('também nasce aqui.'), 'home: título da capa ausente');
+const casas = [...inicioV3.matchAll(/data-casa="([^"]+)"/g)].map((m) => m[1]);
+checar(casas.length === 4 && casas.every((c) => inicioV3.includes(`id="janela-${c}"`)), 'home: cada casa do bairro precisa da sua janela');
+checar(!existsSync(join(raiz, 'fivem.html')) && !paginas.some((p) => /fivem/i.test(readFileSync(join(raiz, p), 'utf8'))), 'FiveM saiu do site e não deve voltar sem conteúdo');
 checar(inicioV3.includes('data-atualizacoes'), 'home V3: atualizações removidas');
 checar(!inicioV3.includes('assets/js/favela.js') && !inicioV3.includes('favela/favela.js'), 'home V3: cena experimental não aprovada');
 checar(readFileSync(join(raiz, 'assets/js/menu.js'), 'utf8').includes('(max-width: 1099px)'), 'menu: breakpoint JS desatualizado');
@@ -97,6 +100,8 @@ checar(/name="robots" content="noindex/.test(rotas), 'bigrotas: deve ficar fora 
 const rgm = readFileSync(join(raiz, 'real-ganja-men.html'), 'utf8');
 checar(rgm.includes('data-portao-entrar') && rgm.includes('assets/js/portao-idade.js'), 'ganja: portão 18+ ausente');
 checar(/data-portao-conteudo hidden/.test(rgm), 'ganja: conteúdo deve começar fechado');
+checar(rgm.includes('real-ganja-men-production') && rgm.indexOf('real-ganja-men-production') > rgm.indexOf('data-portao-conteudo hidden'), 'ganja: versão de teste só depois do portão 18+');
+checar(rgm.includes('preload="none"') && existsSync(join(raiz, 'assets/video/laje.mp4')), 'ganja: vídeo ausente ou baixando antes da hora');
 checar((rgm.match(/obra de ficção/gi) || []).length >= 2, 'ganja: aviso de ficção ausente');
 checar(inicioV3.includes('href="real-ganja-men.html"') && sMapa.includes('/real-ganja-men.html'), 'ganja: falta na home ou no sitemap');
 
