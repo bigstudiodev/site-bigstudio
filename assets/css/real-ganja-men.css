@@ -4,7 +4,7 @@
 .pagina-rgm .rodape{background:var(--rgm-fundo)}
 .rgm{overflow-x:clip;background:var(--rgm-fundo)}
 .rgm h1,.rgm h2,.rgm h3,.rgm p,.rgm dl,.rgm dd{margin:0}
-.rgm h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4.2vw,3.5rem);line-height:1.06;letter-spacing:-.02em;text-wrap:balance}
+.rgm h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4.2vw,3.5rem);line-height:1.06;letter-spacing:0;text-wrap:balance}
 .rgm-acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .rgm-botao{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border-radius:14px;border:2px solid transparent;font-family:inherit;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color .2s ease,transform .2s ease}
 .rgm-botao--ouro{background:var(--rgm-ouro);border-color:#5a3410;color:#2a1605}

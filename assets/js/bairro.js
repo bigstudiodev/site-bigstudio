@@ -1,6 +1,6 @@
 /* Pausa fora da tela, com a aba oculta ou por escolha de quem visita. */
 (() => {
-  const cena = document.querySelector('.fachada-cena');
+  const cena = document.querySelector('.bairro');
   if (!cena) return;
   const controle = cena.querySelector('.cena-controle');
   const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -12,7 +12,7 @@
     cena.classList.toggle('cena-pronta', permitido);
     cena.classList.toggle('cena-rodando', permitido && visivel && !document.hidden && !pausada);
     controle.hidden = !permitido;
-    controle.textContent = pausada ? 'Retomar cena' : 'Pausar cena';
+    controle.textContent = pausada ? 'Retomar luzes' : 'Pausar luzes';
   }
 
   controle.addEventListener('click', () => {

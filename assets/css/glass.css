@@ -11,11 +11,9 @@
    Faces locais com métricas ajustadas às fontes da marca. Enquanto o Google Fonts
    não chega, o texto ocupa o mesmo espaço e a troca não desloca o layout (CLS).
    size-adjust calibrado por medição no navegador; ascent/descent vêm das métricas das fontes. */
-@font-face{font-family:"Chivo Ajuste";src:local("Arial"),local("ArialMT"),local("Liberation Sans");font-weight:400 500;size-adjust:107%;ascent-override:87.9%;descent-override:23.4%;line-gap-override:0%}
-@font-face{font-family:"Chivo Ajuste";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");font-weight:600 800;size-adjust:101.2%;ascent-override:92.9%;descent-override:24.7%;line-gap-override:0%}
-@font-face{font-family:"Bricolage Ajuste";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");font-weight:400 700;size-adjust:98%;ascent-override:94.9%;descent-override:27.6%;line-gap-override:0%}
-@font-face{font-family:"Bricolage Ajuste";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");font-weight:800;size-adjust:97%;ascent-override:95.9%;descent-override:27.8%;line-gap-override:0%}
-@font-face{font-family:"Chivo Mono Ajuste";src:local("Courier New"),local("CourierNewPSMT"),local("Liberation Mono");size-adjust:100%;ascent-override:94%;descent-override:25%;line-gap-override:0%}
+@font-face{font-family:"Lilita Ajuste";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");font-weight:400 900;size-adjust:86.2%;ascent-override:106.7%;descent-override:25.5%;line-gap-override:0%}
+@font-face{font-family:"Nunito Ajuste";src:local("Arial"),local("ArialMT"),local("Liberation Sans");font-weight:400 599;size-adjust:99.3%;ascent-override:101.7%;descent-override:35.2%;line-gap-override:0%}
+@font-face{font-family:"Nunito Ajuste";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");font-weight:600 800;size-adjust:95.7%;ascent-override:105.5%;descent-override:36.6%;line-gap-override:0%}
 
 /* 1. tokens ---------------------------------------------- */
 :root{
@@ -47,15 +45,17 @@
   --brilho-amarelo:rgba(245,189,61,.08);
 
   --ease:cubic-bezier(.2,.7,.3,1);
-  --favela-opacidade:.05;
 
-  --display:"Bricolage Grotesque","Bricolage Ajuste","Chivo",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --corpo:"Chivo","Chivo Ajuste",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --display:"Lilita One","Lilita Ajuste",system-ui,sans-serif;
+  --corpo:"Nunito","Nunito Ajuste",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:var(--corpo);
 }
 
 /* 2. fundo ----------------------------------------------- */
+/* A Lilita One só tem um peso: sem negrito artificial por cima. */
+html{font-synthesis-weight:none}
 body{
+  font-weight:500;
   background:
     radial-gradient(900px 520px at 8% -6%,var(--brilho-verde),transparent 62%),
     radial-gradient(800px 520px at 100% 4%,var(--brilho-azul),transparent 60%),
@@ -299,13 +299,13 @@ body{
   .pagina-bigrotas .bigrotas-passos li,.pagina-bigrotas .bigrotas-confianca article{padding:20px}
 }
 
-/* Títulos grandes: entreletras menos apertado (Bricolage em corpo grande já é compacta) */
-h1{letter-spacing:-.01em}
-h2{letter-spacing:-.015em}
+/* Títulos grandes: sem apertar as letras */
+h1{letter-spacing:0}
+h2{letter-spacing:0}
 .fivem-hero h1,.bigrotas-hero h1,.fivem-editorial-copy h2,.fivem-contato h2,
 .bigrotas-intro h2,.bigrotas-produto-intro h2,.bigrotas-plano-copy h2,.bigrotas-final h2,.bigrotas-faq-titulo h2,
-.bigrotas-confianca h2{letter-spacing:-.015em}
-.bigrotas-preco > strong{letter-spacing:-.03em}
+.bigrotas-confianca h2{letter-spacing:0}
+.bigrotas-preco > strong{letter-spacing:0}
 .fivem-hero h1,.bigrotas-hero h1{line-height:.98}
 
 /* Tecnologias: 5 cards em 3 + 2, com a última linha centralizada e cards do mesmo tamanho */
@@ -337,7 +337,7 @@ h2{letter-spacing:-.015em}
 
 /* Hierarquia de títulos: tags corrigidas sem mudar a aparência */
 .texto-legal h2{font-size:1.25rem}
-.area h2{font-size:1.2rem;margin-bottom:10px;letter-spacing:-.02em;line-height:1.15}
+.area h2{font-size:1.2rem;margin-bottom:10px;letter-spacing:0;line-height:1.15}
 .titulo-secao{font-size:clamp(1.7rem,6vw,2.5rem)}
 
 /* CLS no celular: antes do menu.js rodar, o menu aparecia aberto e depois colapsava, empurrando a página.

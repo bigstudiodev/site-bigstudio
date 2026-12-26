@@ -1,7 +1,7 @@
 /* =========================================================
    BIG STUDIO — página inicial (Base 3: "A favela que compila")
    Carregado depois de glass.css, só na index.
-   1. tokens  2. hero  3. título  4. ações  5. fachada original
+   1. tokens  2. hero  3. título  4. ações  5. bairro
    6. painel  7. seis cards  8. projetos  9. responsivo
    ========================================================= */
 
@@ -27,36 +27,13 @@
 .pagina-inicio .topo{padding-inline:var(--recuo-inicio)}
 
 /* 2. hero ------------------------------------------------ */
-.inicio-hero{position:relative;isolation:isolate;overflow-x:clip}
-.inicio-hero::before{
-  content:"";position:absolute;inset:0;z-index:-2;
-  background:
-    linear-gradient(0deg,var(--cal),transparent 34%),
-    linear-gradient(90deg,var(--cal) 8%,rgba(20,13,26,.78) 40%,rgba(20,13,26,.25) 78%),
-    url("../img/ganja/bairro-noite.webp") center 6%/cover;
-}
+.inicio-hero{position:relative;isolation:isolate;overflow:clip;background:linear-gradient(180deg,#1A1145,#1F1244 42%,var(--cal) 92%)}
 .inicio-conteudo{position:relative;z-index:2;min-width:0}
 
-.inicio-eyebrow{
-  display:flex;flex-wrap:wrap;margin:0;font-family:var(--mono);font-weight:500;
-  font-size:clamp(.72rem,.95vw,.92rem);letter-spacing:.2em;text-transform:uppercase;color:var(--verde-b3);
-}
-.inicio-eyebrow span + span::before{content:"•";margin:0 .95em;opacity:.85}
-
 /* 3. título ---------------------------------------------- */
-.inicio-titulo{margin:clamp(12px,1.3vw,20px) 0 0;line-height:1;letter-spacing:0;text-transform:uppercase;font-weight:400}
-.inicio-titulo .linha-1{
-  display:block;white-space:nowrap;color:#F2F3F1;
-  font-family:"Saira Semi Condensed","Arial Narrow",Impact,sans-serif;font-weight:900;
-  font-size:clamp(3.1rem,5.95vw,6.1rem);line-height:.9;letter-spacing:.005em;
-}
-.inicio-titulo .linha-2{
-  display:block;width:max-content;white-space:nowrap;color:var(--verde-b3);
-  font-family:Knewave,"Marker Felt","Segoe Print",cursive;font-weight:400;
-  font-size:clamp(2.4rem,4.6vw,4.7rem);line-height:1.08;letter-spacing:.005em;
-  transform:rotate(-1.2deg);transform-origin:left center;
-  text-shadow:0 0 0 rgba(245,189,61,.28),0 2px 0 rgba(0,0,0,.35);
-}
+.inicio-titulo{margin:0;font-size:clamp(3rem,5.7vw,6rem);line-height:1.02;font-weight:400}
+.inicio-titulo span{display:block;width:max-content}
+.inicio-titulo .linha-2{color:var(--ouro);text-shadow:0 2px 0 rgba(0,0,0,.35)}
 .inicio-apoio{
   margin:clamp(14px,1.4vw,22px) 0 0;max-width:21.5em;color:var(--texto-b3);
   font-size:clamp(1.05rem,1.5vw,1.45rem);line-height:1.38;
@@ -81,19 +58,26 @@
 @media(hover:hover){.botao-b3:hover{transform:translateY(-2px)}}
 .botao-b3:focus-visible,.card-b3:focus-visible{outline:3px solid var(--azulejo);outline-offset:3px}
 
-/* 5. fachada original, integrada ao cenário --------------- */
-/* A cena animada original (casas, moradores, janelas, pausa) fica na moldura de vidro, sobre o cenário. */
-.pagina-inicio .fachada-cena{
-  position:relative;z-index:2;
-  background:linear-gradient(160deg,rgba(255,255,255,.07),transparent 45%),rgba(16,11,19,.64);
-  border-color:rgba(255,255,255,.2);
-  box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 34px rgba(80,140,255,.10),inset 0 1px 0 rgba(255,255,255,.09);
+/* 5. bairro ----------------------------------------------- */
+/* Pintura noturna do bairro. As janelas são três camadas de luz sobre a noite apagada:
+   acendem ao abrir a página e um grupo continua mudando devagar. Sem JS ou com
+   movimento reduzido, ficam todas acesas e paradas. */
+.bairro-pintura{position:absolute;inset:0}
+.bairro-pintura picture{position:absolute;inset:0;display:block}
+.bairro-pintura img{width:100%;height:100%;object-fit:cover;object-position:50% var(--altura-vista,40%)}
+.cena-pronta .bairro-luzes{animation:acende 1.6s var(--espera,.3s) linear both,vida 30s var(--ciclo,14s) ease-in-out infinite;animation-play-state:paused}
+.cena-pronta .luzes-1{animation-name:acende;animation-iteration-count:1}
+.cena-pronta .luzes-2{--espera:1.1s}
+.cena-pronta .luzes-3{--espera:2s;--ciclo:26s}
+.cena-rodando .bairro-luzes{animation-play-state:running}
+@keyframes acende{0%{opacity:0}22%{opacity:.8}30%{opacity:.25}55%,100%{opacity:1}}
+@keyframes vida{0%,40%{opacity:1}50%,70%{opacity:.15}80%,100%{opacity:1}}
+.cena-controle{
+  position:absolute;right:var(--recuo-inicio);bottom:64px;z-index:3;min-height:36px;padding:0 14px;cursor:pointer;
+  font:500 .82rem var(--corpo);color:var(--tinta);background:rgba(20,13,26,.86);border:1px solid rgba(255,255,255,.3);border-radius:10px;
 }
-
-/* Só as casas e os moradores mudam de escala; o botão de pausa mantém tamanho legível. */
-.pagina-inicio .fachada-cena .fachada{width:420px;max-width:none;zoom:var(--escala-cena,1)}
-.pagina-inicio .fachada-cena .cena-controle{font-size:.74rem;min-height:32px;color:var(--texto-b3);border-bottom-color:rgba(255,255,255,.35)}
-.pagina-inicio .fachada-cena{padding:16px 18px 8px}
+.cena-controle:hover{border-color:var(--tinta)}
+.cena-controle[hidden]{display:none}
 
 /* 6. painel horizontal ------------------------------------ */
 .inicio-painel{position:relative;z-index:3;max-width:var(--largura-inicio);margin:0 auto;padding-inline:var(--pad-inicio)}
@@ -110,7 +94,7 @@
 .inicio-painel .icone{width:clamp(30px,2.7vw,42px);height:clamp(30px,2.7vw,42px);stroke-width:1.6;color:var(--verde-b3);filter:drop-shadow(0 0 8px rgba(245,189,61,.35))}
 .inicio-painel li:nth-child(3) .icone{color:#F4C02C;filter:drop-shadow(0 0 8px rgba(244,192,44,.35))}
 .inicio-painel p{margin:0;min-width:0}
-.inicio-painel strong{display:block;white-space:nowrap;font-family:var(--display);font-weight:800;font-size:clamp(1.15rem,1.75vw,1.75rem);line-height:1.1;letter-spacing:-.01em}
+.inicio-painel strong{display:block;white-space:nowrap;font-family:var(--display);font-weight:800;font-size:clamp(1.15rem,1.75vw,1.75rem);line-height:1.1;letter-spacing:0}
 .inicio-painel span{display:block;margin-top:2px;font-size:clamp(.82rem,1vw,.98rem);color:var(--apoio-b3)}
 
 /* 7. seis cards ------------------------------------------ */
@@ -155,7 +139,7 @@
   width:clamp(36px,3vw,46px);height:clamp(36px,3vw,46px);fill:none;stroke:var(--cor);stroke-width:1.7;
   stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 9px color-mix(in srgb,var(--cor) 70%,transparent));
 }
-.card-b3 h3{margin:clamp(14px,1.5vw,22px) 0 6px;font-family:var(--display);font-weight:800;font-size:clamp(1.08rem,1.4vw,1.36rem);line-height:1.1;letter-spacing:-.01em}
+.card-b3 h3{margin:clamp(14px,1.5vw,22px) 0 6px;font-family:var(--display);font-weight:800;font-size:clamp(1.08rem,1.4vw,1.36rem);line-height:1.1;letter-spacing:0}
 .card-b3 p{margin:0 0 16px;max-width:21ch;font-size:clamp(.84rem,.98vw,.97rem);line-height:1.42;color:#D3D9DF;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 .card-selo{
   position:absolute;top:clamp(14px,1.4vw,22px);right:clamp(12px,1.2vw,18px);margin:0;background:rgba(10,6,12,.88);padding:2px 9px;border:1px solid color-mix(in srgb,var(--cor) 70%,transparent);border-radius:999px;
@@ -172,7 +156,7 @@
 .inicio-projetos{max-width:var(--largura-inicio);margin:0 auto;padding:clamp(36px,3.2vw,52px) var(--pad-inicio) clamp(48px,5vw,80px)}
 .projetos-topo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) auto;align-items:center;gap:22px clamp(24px,4vw,64px)}
 .eyebrow-verde{margin:0 0 10px;font-family:var(--mono);font-weight:500;font-size:clamp(.72rem,.85vw,.82rem);letter-spacing:.16em;text-transform:uppercase;color:var(--verde-b3)}
-.inicio-projetos h2{font-size:clamp(1.9rem,2.65vw,2.65rem);line-height:1.08;letter-spacing:-.015em}
+.inicio-projetos h2{font-size:clamp(1.9rem,2.65vw,2.65rem);line-height:1.08;letter-spacing:0}
 .projetos-texto{margin:0;max-width:56ch;color:var(--apoio-b3);font-size:clamp(.95rem,1.05vw,1.02rem);line-height:1.6}
 .projetos-lista{list-style:none;margin:clamp(28px,3vw,44px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.75vw,28px)}
 .projetos-lista li{display:flex;flex-direction:column}
@@ -186,25 +170,19 @@
   /* O cenário ocupa o fundo do hero desde o topo, por trás do cabeçalho translúcido. */
   .pagina-inicio .topo{background:linear-gradient(180deg,rgba(8,5,9,.5),rgba(8,5,9,.12));border-bottom-color:transparent;box-shadow:none}
   .inicio-hero{
-    margin-top:calc(-1 * var(--altura-topo));
-    min-height:clamp(470px,34.2vw,560px);
-    padding:calc(var(--altura-topo) + clamp(34px,3.8vw,60px)) var(--recuo-inicio) clamp(52px,4.4vw,72px);
+    margin-top:calc(-1 * var(--altura-topo));display:flex;align-items:center;
+    min-height:clamp(600px,88svh,860px);
+    padding:calc(var(--altura-topo) + 24px) var(--recuo-inicio) 72px;
   }
-  .inicio-conteudo{max-width:min(48%,720px)}
-  .pagina-inicio .fachada-cena{
-    --escala-cena:.9;
-    position:absolute;bottom:clamp(52px,4.6vw,76px);width:max-content;
-    /* alinhada à direita, na mesma margem do painel */
-    left:auto;right:var(--recuo-inicio);
+  .inicio-conteudo{width:min(54%,760px)}
+  .bairro{position:absolute;inset:0 0 0 24%;z-index:-1}
+  .bairro-pintura{
+    -webkit-mask-image:linear-gradient(90deg,transparent 2%,#000 44%),linear-gradient(0deg,transparent,#000 26%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent 2%,#000 44%),linear-gradient(0deg,transparent,#000 26%);mask-composite:intersect;
   }
-  .inicio-painel{margin-top:calc(-1 * clamp(28px,2.6vw,42px))}
-}
-@media (min-width:1440px){
-  .pagina-inicio .fachada-cena{--escala-cena:1.15;max-width:none}
 }
 @media (min-width:820px) and (max-width:1099px){
-  .inicio-conteudo{max-width:56%}
-  .pagina-inicio .fachada-cena{left:auto;right:var(--pad-inicio);--escala-cena:.5}
+  .inicio-conteudo{width:60%}
   .cards-b3{grid-template-columns:repeat(2,minmax(0,1fr))}
   .inicio-painel ul{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}
   .inicio-painel li:nth-child(3){border-left:0}
@@ -215,11 +193,12 @@
   .projetos-topo .botao-b3{justify-self:start}
 }
 @media (max-width:819px){
-  .inicio-hero{display:flex;flex-direction:column;gap:22px;padding:28px var(--pad-inicio) 26px}
-  .inicio-conteudo{order:1}
-  .pagina-inicio .fachada-cena{--escala-cena:.68;order:2;align-self:flex-start;margin:0;width:max-content;max-width:100%}
-  .inicio-titulo .linha-1{font-size:min(16.2vw,5.4rem)}
-  .inicio-titulo .linha-2{font-size:min(10.4vw,3.6rem)}
+  .inicio-hero{padding:36px var(--pad-inicio) 0}
+  /* No celular a pintura vem inteira logo abaixo do texto: lua, morro e casas. */
+  .bairro{position:relative;z-index:1;height:118vw;max-height:760px;margin:-6vw calc(-1 * var(--pad-inicio)) 0;--altura-vista:52%}
+  .bairro-pintura{-webkit-mask-image:linear-gradient(180deg,transparent,#000 24%,#000 80%,transparent);mask-image:linear-gradient(180deg,transparent,#000 24%,#000 80%,transparent)}
+  .cena-controle{right:var(--pad-inicio);bottom:34px;min-height:44px}
+  .inicio-titulo{font-size:min(11vw,4.6rem)}
   .inicio-acoes .botao-b3{flex:1 1 220px}
   .inicio-painel ul{grid-template-columns:repeat(2,minmax(0,1fr));padding:6px 0}
   .inicio-painel li{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px;padding:14px 16px}

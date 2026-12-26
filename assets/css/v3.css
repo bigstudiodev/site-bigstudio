@@ -4,7 +4,7 @@
 .v3-section--divider{border-top:1px solid rgba(255,255,255,.13)}
 .v3-eyebrow,.v3-card-index,.v3-aside-label{margin:0;font-family:var(--mono);font-size:.76rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ouro)}
 .v3-section-heading{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);align-items:end;gap:18px 48px;margin-bottom:32px}
-.v3-section-heading h2,.v3-bottom-cta h2{max-width:18ch;margin:12px 0 0;font-size:clamp(2rem,4vw,3.7rem);line-height:1.04;letter-spacing:-.035em}
+.v3-section-heading h2,.v3-bottom-cta h2{max-width:18ch;margin:12px 0 0;font-size:clamp(2rem,4vw,3.7rem);line-height:1.04;letter-spacing:0}
 .v3-section-heading>p,.v3-bottom-cta p:not(.v3-eyebrow){margin:0;max-width:47ch;color:var(--tinta-suave);font-size:1.02rem;line-height:1.65}
 .v3-section-heading>p{padding-bottom:4px}
 .v3-button{display:inline-flex;align-items:center;justify-content:center;gap:15px;max-width:100%;min-height:48px;padding:12px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.45);text-decoration:none;font-weight:700;font-size:.93rem;transition:transform .2s ease,background .2s ease,border-color .2s ease}
@@ -38,7 +38,7 @@
 .v3-bottom-cta{display:flex;align-items:center;justify-content:space-between;gap:25px 50px;margin-block:26px 72px;border:1px solid rgba(245,189,61,.24);border-radius:24px;background:radial-gradient(85% 160% at 0 0,rgba(245,189,61,.18),transparent 70%),rgba(18,12,21,.84)}
 .v3-bottom-cta h2{max-width:20ch}.v3-bottom-cta p:not(.v3-eyebrow){margin-top:16px}.v3-bottom-cta .v3-button{flex-shrink:0}
 .v3-page-intro{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(240px,.65fr);gap:35px 90px;align-items:end;padding-top:clamp(82px,9vw,145px);padding-bottom:clamp(58px,7vw,110px)}
-.v3-page-copy h1{max-width:15ch;margin:18px 0 0;font-size:clamp(2.7rem,6.1vw,6.2rem);letter-spacing:-.05em;line-height:.97;overflow-wrap:normal}
+.v3-page-copy h1{max-width:15ch;margin:18px 0 0;font-size:clamp(2.7rem,6.1vw,6.2rem);letter-spacing:0;line-height:1.02;overflow-wrap:normal}
 .v3-page-copy h1 span{color:var(--ouro)}.v3-page-copy .v3-lead{max-width:60ch;margin:28px 0 0;color:var(--tinta-suave);font-size:clamp(1.06rem,1.5vw,1.25rem);line-height:1.68}
 .v3-intro-aside{padding:26px;border-left:1px solid rgba(245,189,61,.5);background:linear-gradient(90deg,rgba(48,33,55,.16),transparent);min-width:0}
 .v3-intro-aside strong{display:block;margin-top:18px;font-family:var(--display);font-size:clamp(1.3rem,2.3vw,2rem);line-height:1.2}
@@ -53,7 +53,7 @@
 .v3-spotlight-copy p:not(.v3-card-index){margin:0;max-width:44ch;color:var(--tinta-suave);line-height:1.65}
 .v3-spotlight-copy .v3-button{margin-top:28px}
 .v3-spotlight-art{position:relative;min-height:300px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:repeating-linear-gradient(0deg,transparent 0 45px,rgba(245,189,61,.08) 46px 47px),repeating-linear-gradient(90deg,transparent 0 45px,rgba(245,189,61,.08) 46px 47px),linear-gradient(135deg,rgba(68,45,79,.28),rgba(17,12,20,.6))}
-.v3-spotlight-art strong{font-family:var(--display);font-size:clamp(2.4rem,5vw,5rem);font-weight:800;line-height:.92;color:rgba(255,210,104,.45);letter-spacing:-.06em;transform:rotate(-7deg)}
+.v3-spotlight-art strong{font-family:var(--display);font-size:clamp(2.4rem,5vw,5rem);font-weight:800;line-height:.92;color:rgba(255,210,104,.45);letter-spacing:0;transform:rotate(-7deg)}
 .v3-route-dot{position:absolute;width:15px;height:15px;border:3px solid var(--ouro);border-radius:50%;left:15%;bottom:16%;box-shadow:0 0 20px rgba(245,189,61,.5)}
 .v3-route-dot--end{left:auto;bottom:auto;right:14%;top:18%}
 .v3-route-line{position:absolute;inset:20% 18%;border-left:3px dashed rgba(245,189,61,.38);border-top:3px dashed rgba(245,189,61,.38);transform:rotate(24deg)}
@@ -97,7 +97,8 @@
 
 /* família --------------------------------------------- */
 /* Mesmo canto e mesma cor de ação dos aplicativos, em todos os botões. */
-.btn,.v3-button,.botao-b3,.topo-cta,.menu .menu-contato{border-radius:var(--raio-botao)}
+.btn,.v3-button,.botao-b3,.topo-cta,.menu .menu-contato{border-radius:var(--raio-botao);font-weight:800}
+.menu a{font-weight:700}
 .btn-cheio,.btn-cheio:hover,.v3-button--primary,.botao-b3--cheio,.botao-b3--cheio:hover,.topo-cta,.topo-cta:hover{background:var(--ouro);border-color:var(--ouro);color:var(--sobre-ouro);box-shadow:none}
 .btn-cheio:hover,.v3-button--primary:hover,.botao-b3--cheio:hover,.topo-cta:hover{background:var(--ouro-claro);border-color:var(--ouro-claro)}
 .v3-eyebrow,.v3-card-index,.v3-aside-label,.rotulo,.inicio-eyebrow{font-weight:700;letter-spacing:.09em}
@@ -105,3 +106,12 @@
 @media(min-width:1100px){.topo .menu{background:color-mix(in srgb,var(--cal) 72%,transparent)}}
 /* Respiro entre a etiqueta de estado e a categoria. */
 .v3-project-card .v3-status{margin-bottom:14px}
+/* O bairro fecha as páginas da casa. Os produtos e a capa, que já têm cenário próprio, ficam de fora. */
+/* O texto fica abaixo da pintura, em fundo liso. */
+body:not(.pagina-inicio):not(.pagina-rgm):not(.pagina-financeiro) .rodape{
+  --altura-bairro:clamp(190px,20vw,330px);position:relative;border-top:0;padding-top:calc(var(--altura-bairro) + 8px);background:var(--cal);
+}
+body:not(.pagina-inicio):not(.pagina-rgm):not(.pagina-financeiro) .rodape::before{
+  content:"";position:absolute;inset:0 0 auto;height:var(--altura-bairro);
+  background:linear-gradient(0deg,var(--cal),transparent 38%),linear-gradient(180deg,var(--cal),transparent 50%),url("../img/bairro/horizonte.webp") center 30%/cover;
+}

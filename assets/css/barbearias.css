@@ -9,7 +9,7 @@
 .barb-precos{display:grid;gap:14px}
 .barb-preco{display:flex;flex-direction:column;gap:6px}
 .barb-preco .barb-rotulo{margin:0;font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-suave)}
-.barb-valor{display:block;font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,7vw,3.1rem);line-height:1.05;letter-spacing:-.03em;color:var(--tinta)}
+.barb-valor{display:block;font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,7vw,3.1rem);line-height:1.05;letter-spacing:0;color:var(--tinta)}
 .barb-valor small{font-family:var(--corpo);font-weight:500;font-size:.95rem;letter-spacing:0;color:var(--tinta-suave)}
 .barb-preco p:not(.barb-rotulo){margin:0;color:var(--tinta-suave);font-size:.95rem}
 .barb-exemplos{margin-top:22px;overflow-x:auto}

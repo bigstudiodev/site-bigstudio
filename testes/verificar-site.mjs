@@ -58,7 +58,7 @@ for (const p of paginas) {
   checar(JSON.stringify(destinos) === JSON.stringify(menuEsperado), `${p}: navegação V3 inconsistente`);
   checar(!menu.includes('href="barbearias.html"'), `${p}: Barbearias não deve estar no menu principal`);
   checar(html.includes('href="#conteudo-principal"') && html.includes('id="conteudo-principal"'), `${p}: falta atalho para conteúdo principal`);
-  checar(html.includes('v3-footer-links') && html.includes('assets/css/v3.css?v=2'), `${p}: rodapé/estilo V3 ausente`);
+  checar(html.includes('v3-footer-links') && html.includes('assets/css/v3.css?v=3'), `${p}: rodapé/estilo V3 ausente`);
 }
 const sMapa = readFileSync(join(raiz, 'sitemap.xml'), 'utf8');
 for (const p of ['servicos.html', 'projetos.html', 'estudio.html']) {
@@ -80,9 +80,9 @@ checar(!projetosV3.includes('href="barbearias.html"'), 'Projetos V3: Barbearias 
 checar(projetosV3.includes('href="real-ganja-men.html"') && projetosV3.includes('Meu Tatame') && projetosV3.includes('BigLock'), 'Projetos V3: produtos incompletos');
 checar(projetosV3.includes('Em desenvolvimento') && projetosV3.includes('Em construção'), 'Projetos V3: estágios ausentes');
 checar(estudioV3.includes('href="tecnologias.html"'), 'Estúdio V3: falta caminho de competências');
-checar((inicioV3.match(/class="morador"/g) || []).length === 4, 'home V3: fachada com quatro moradores');
-checar(inicioV3.includes('class="cena-controle"') && inicioV3.includes('assets/js/fachada.js'), 'home V3: fachada/controle de pausa ausentes');
-checar((inicioV3.match(/janela-viva/g) || []).length === 2, 'home V3: duas janelas animadas esperadas');
+checar((inicioV3.match(/class="bairro-luzes /g) || []).length === 3, 'home: bairro com três camadas de luz');
+checar(inicioV3.includes('class="cena-controle"') && inicioV3.includes('assets/js/bairro.js'), 'home: controle de pausa das luzes ausente');
+checar(inicioV3.includes('A tecnologia') && inicioV3.includes('também nasce aqui.'), 'home: título da capa ausente');
 checar(inicioV3.includes('data-atualizacoes'), 'home V3: atualizações removidas');
 checar(!inicioV3.includes('assets/js/favela.js') && !inicioV3.includes('favela/favela.js'), 'home V3: cena experimental não aprovada');
 checar(readFileSync(join(raiz, 'assets/js/menu.js'), 'utf8').includes('(max-width: 1099px)'), 'menu: breakpoint JS desatualizado');

@@ -18,11 +18,10 @@
   --verde-hover:#16A34A;
   --rosa:#DD5F7C;
   --linha:rgba(255,255,255,.18);
-  --favela-opacidade:.07;
 
-  --display:"Bricolage Grotesque","Chivo",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --corpo:"Chivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --mono:"Chivo Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --display:"Lilita One",system-ui,sans-serif;
+  --corpo:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:var(--corpo);
 
   --pad:clamp(20px,5vw,72px);
   --largura:1120px;
@@ -37,16 +36,10 @@ body{
   font-family:var(--corpo);font-size:16px;line-height:1.6;
   -webkit-font-smoothing:antialiased;
 }
-/* Textura decorativa fixa: cobre todas as páginas sem interferir no conteúdo. */
-body::before{
-  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:url("../img/favela-fundo.webp") center / cover no-repeat;
-  opacity:var(--favela-opacidade);
-}
 a{color:inherit}
 img{max-width:100%;display:block}
 
-h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.03;margin:0;letter-spacing:-.02em}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.03;margin:0;letter-spacing:0}
 h1{font-size:clamp(2.4rem,9vw,4.4rem)}
 h2{font-size:clamp(1.7rem,6vw,2.5rem)}
 h3{font-size:1.25rem}
@@ -85,8 +78,6 @@ h3{font-size:1.25rem}
 .menu-toggle img{width:22px;height:22px;filter:invert(1)}
 .topo .menu[hidden],.menu-toggle[hidden],.menu-toggle img[hidden]{display:none}
 @media (max-width:1099px){
-  /* Em telas pequenas os traços precisam de mais contraste para permanecer visíveis. */
-  :root{--favela-opacidade:.12}
   .topo{min-height:68px;padding-block:11px;gap:0 16px}
   .marca{font-size:1.05rem}
   .menu{width:100%;align-items:stretch;flex-direction:column;gap:0;font-size:1rem}
@@ -256,7 +247,7 @@ h3{font-size:1.25rem}
 .fivem-hero-conteudo{display:grid;gap:clamp(30px,5vw,56px)}
 .fivem-hero h1{
   max-width:10.5ch;font-size:clamp(3rem,8.4vw,6.6rem);
-  line-height:.92;letter-spacing:-.045em;
+  line-height:.92;letter-spacing:0;
 }
 .fivem-hero-apoio{display:grid;gap:28px;align-items:end}
 .fivem-hero-apoio p{
@@ -355,7 +346,7 @@ h3{font-size:1.25rem}
 .bigrotas-hero-conteudo{display:grid;gap:clamp(34px,6vw,68px)}
 .bigrotas-hero h1{
   max-width:12ch;font-size:clamp(3rem,8vw,6.35rem);
-  line-height:.92;letter-spacing:-.045em;
+  line-height:.92;letter-spacing:0;
 }
 .bigrotas-hero-apoio{display:grid;gap:30px;align-items:end}
 .bigrotas-hero-apoio > p{
@@ -411,7 +402,7 @@ h3{font-size:1.25rem}
 }
 .bigrotas-preco > strong{
   margin-top:18px;font-family:var(--display);font-size:clamp(3.2rem,6vw,5rem);
-  line-height:.86;letter-spacing:-.05em;white-space:nowrap;
+  line-height:.86;letter-spacing:0;white-space:nowrap;
 }
 .bigrotas-preco > p:first-of-type{
   margin:16px 0 0;font-family:var(--display);font-weight:600;
@@ -477,7 +468,7 @@ h3{font-size:1.25rem}
 .financeiro-identidade img{width:82px;aspect-ratio:1;object-fit:cover;border-radius:18px}
 .financeiro-identidade span{font-family:var(--display);font-size:clamp(1.2rem,2vw,1.8rem);font-weight:800;text-transform:uppercase}
 .financeiro-divisor{width:92px;height:3px;margin:48px 0;background:var(--financeiro-dourado)}
-.financeiro-apresentacao h1{max-width:24ch;font-size:clamp(3.3rem,5vw,4.5rem);line-height:.94;letter-spacing:-.05em}
+.financeiro-apresentacao h1{max-width:24ch;font-size:clamp(3.3rem,5vw,4.5rem);line-height:.94;letter-spacing:0}
 .financeiro-apresentacao h1 span{white-space:normal}
 .financeiro-apresentacao > p{max-width:47ch;margin:34px 0 0;color:rgba(243,242,236,.74);font-size:clamp(1rem,1.8vw,1.3rem)}
 .financeiro-plataforma{
@@ -512,7 +503,7 @@ h3{font-size:1.25rem}
 .financeiro-faixa-clara .financeiro-meta{color:var(--financeiro-verde)}
 .financeiro-faixa h2{
   margin:20px 0 0;font-family:var(--display);font-weight:800;
-  font-size:clamp(1.9rem,4.6vw,3rem);line-height:1.04;letter-spacing:-.02em;
+  font-size:clamp(1.9rem,4.6vw,3rem);line-height:1.04;letter-spacing:0;
   max-width:20ch;
 }
 .financeiro-faixa-curta h2{max-width:26ch;font-size:clamp(1.5rem,3.4vw,2.15rem)}

@@ -13,7 +13,7 @@
 .frentes .frente-fivem{--frente-cor:var(--amarelo)}
 .frentes .caminho::before{content:"";position:absolute;left:0;top:36px;width:3px;height:27px;background:var(--frente-cor)}
 .frente-conteudo{min-width:0}
-.frentes h3{font-size:clamp(1.55rem,3vw,2rem);line-height:1.15;letter-spacing:-.025em;transition:color .2s ease}
+.frentes h3{font-size:clamp(1.55rem,3vw,2rem);line-height:1.15;letter-spacing:0;transition:color .2s ease}
 .frentes .caminho .resumo{max-width:51ch;margin:12px 0 0;font-size:.96rem;line-height:1.65;color:var(--tinta-suave)}
 .frente-acesso{display:flex;align-items:center;justify-content:space-between;gap:20px;min-width:185px;min-height:44px;font-size:.8rem;font-weight:500;color:var(--frente-cor)}
 .frentes .seta{color:var(--frente-cor);font-size:1.05rem;transition:transform .2s ease}

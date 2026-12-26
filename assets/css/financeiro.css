@@ -5,7 +5,7 @@
   --linha:#315247;--vidro:#103329;--vidro-borda:#315247;--brilho-verde:rgba(85,199,146,.10);--brilho-azul:transparent;--brilho-amarelo:rgba(223,193,107,.07);
   --display:"Noto Serif",Georgia,serif;color:var(--tinta);
 }
-.pagina-financeiro .marca{font-family:"Bricolage Grotesque","Bricolage Ajuste",system-ui,sans-serif}
+.pagina-financeiro .marca{font-family:"Lilita One","Lilita Ajuste",system-ui,sans-serif}
 .financeiro-boas-vindas-inner{
   max-width:1280px;min-height:auto;grid-template-columns:minmax(0,1fr) minmax(0,.88fr);
   gap:clamp(40px,6vw,88px);align-items:center;padding:clamp(48px,6vw,88px) var(--pad);

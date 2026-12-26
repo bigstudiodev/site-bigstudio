@@ -16,7 +16,7 @@
 .demo-financeiro .demo-topo img{width:28px;height:28px;border-radius:6px}
 .demo-exemplo{margin-left:auto;font:400 .49rem var(--mono);color:#D9C8C8;font-weight:400}
 .demo-rotulo{display:block;font:400 .55rem/1.5 var(--mono);letter-spacing:.045em;color:var(--app-acento);text-transform:uppercase}
-.demo-saldo{display:block;font-family:var(--display);font-size:clamp(1.65rem,2.7vw,2.25rem);letter-spacing:-.025em;line-height:1.25;margin:9px 0 18px;font-weight:600;white-space:nowrap}
+.demo-saldo{display:block;font-family:var(--display);font-size:clamp(1.65rem,2.7vw,2.25rem);letter-spacing:0;line-height:1.25;margin:9px 0 18px;font-weight:600;white-space:nowrap}
 .demo-saldo > span{font-size:.7em}
 .demo-orcamento{display:flex;justify-content:space-between;gap:6px;align-items:center;font-size:.62rem;color:#D9C8C8}
 .demo-orcamento strong{font-size:.62rem;font-weight:500;color:var(--app-acento)}

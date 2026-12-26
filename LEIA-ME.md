@@ -22,7 +22,7 @@ site-bigstudio/
 └─ assets/
    ├─ css/estilo.css     estilos base
    ├─ css/glass.css      linguagem visual e cabeçalho
-   ├─ css/inicio.css     hero e fachada original da home
+   ├─ css/inicio.css     capa da home com o bairro
    ├─ css/v3.css         componentes editoriais V3, páginas e acessibilidade
    ├─ css/v3-home.css    ajustes de layout da home V3
    ├─ js/menu.js         menu responsivo e acessível
@@ -33,6 +33,7 @@ site-bigstudio/
 ## Cores da família
 
 O site usa a noite do bairro como cor da casa: roxo-escuro, texto creme e dourado para agir (`:root` em `glass.css`). Verde só na marca e em "disponível".
+Letras: Lilita One nos títulos (mesmo caráter do logo do jogo) e Nunito nos textos, em todas as páginas; só o Meu Financeiro usa Noto Serif nos títulos.
 Cada produto troca os mesmos tokens na própria página: Real Ganja Men (marrom) em `real-ganja-men.css`, Meu Financeiro (verde do app) em `financeiro.css`.
 
 ## Sistema Glass (V2.0)
@@ -46,7 +47,7 @@ A navegação principal é composta exclusivamente por **Início / Serviços / P
 - **Serviços:** sites e sistemas, aplicativos, automação e inteligência artificial sob avaliação de viabilidade. A solução para Barbearias é um exemplo contextual de sites e sistemas, não um destaque na home ou no menu.
 - **Projetos:** Real Ganja Men, Meu Tatame e BigLock (em desenvolvimento); FiveM (em construção). Não inventar portfólio de clientes ou casos não autorizados.
 - **Estúdio:** posicionamento, método e ligação às competências técnicas existentes em `tecnologias.html`.
-- **Início:** hero e fachada animada originais da Base 3 (quatro moradores, duas janelas e pausa); três frentes de serviços, três produtos autorais, método, contato e atualizações. Cena experimental `favela/` permanece fora da produção.
+- **Início:** capa com o título "A tecnologia também nasce aqui." e a pintura noturna do bairro, com janelas que acendem (três camadas em `assets/img/bairro/`, pausa em `bairro.js`); três frentes de serviços, três produtos autorais, método, contato e atualizações. Cena experimental `favela/` permanece fora da produção.
 - **Barbearias:** `barbearias.html` e oferta preservadas (R$ 450 de implantação; R$ 150 por barbeiro/mês; multi-profissional em validação). Domínio .com.br tratado separadamente, demonstração não publicada.
 - **Menu responsivo:** até 1099 px, menu móvel; a partir de 1100 px, navegação desktop. Não modificar `menu.js` isoladamente do CSS.
 
